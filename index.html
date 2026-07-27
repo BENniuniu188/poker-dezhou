@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>♠</text></svg>">
+    <title>德州扑克：牌桌江湖</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <!-- 主菜单 -->
+    <div id="mainMenu" class="scene scene--active">
+        <div class="menu-cowboy menu-cowboy--left">
+            <img src="https://trae-api-cn.mchost.guru/api/ide/v1/text_to_image?prompt=Photorealistic%20cinematic%20portrait%20of%20a%20mature%20Western%20cowboy%2C%203%2F4%20side%20profile%20facing%20right%2C%20weathered%20rugged%20skin%20with%20visible%20pores%20and%20sun%20damage%2C%20intense%20confident%20gaze%2C%20thick%20dark%20mustache%2C%20dark%20brown%20wavy%20hair%20peeking%20from%20under%20a%20worn%20brown%20Stetson%20hat%20with%20leather%20band%20and%20gold%20buckle%2C%20weathered%20brown%20leather%20jacket%20with%20visible%20stitching%20and%20patina%2C%20red%20bandana%20collar%2C%20dramatic%20Rembrandt%20lighting%20with%20warm%20golden%20side%20light%2C%20deep%20natural%20shadows%2C%20pitch%20black%20background%2C%20ultra-detailed%2C%208K%2C%20hyperrealistic%2C%20natural%20skin%20texture%2C%20professional%20photography&image_size=portrait_4_3" alt="Western Cowboy" class="menu-cowboy__img" loading="eager" decoding="async">
+            <div class="menu-cowboy__dust"></div>
+        </div>
+
+        <div class="menu__inner">
+            <h1 class="menu__title">德州扑克</h1>
+            <p class="menu__subtitle">牌桌江湖</p>
+            <div class="menu__buttons">
+                <button class="btn btn--primary" data-action="continue-game" id="resumeBtn" style="display:none;">继续游戏</button>
+                <button class="btn btn--primary" data-action="start-tournament">锦标赛模式</button>
+                <button class="btn btn--secondary" data-action="start-quick">快速对局</button>
+                <button class="btn btn--secondary" data-action="show-tutorial">新手教程</button>
+                <button class="btn btn--ghost" data-action="show-help">游戏帮助</button>
+                <button class="btn btn--ghost" data-action="show-audio">🔊 音量设置</button>
+            </div>
+            <div class="menu__config">
+                <div class="config__row">
+                    <label class="config__label">玩家人数</label>
+                    <div class="config__options" data-config="playerCount">
+                        <button class="config__opt" data-value="2">2 人</button>
+                        <button class="config__opt" data-value="4">4 人</button>
+                        <button class="config__opt config__opt--active" data-value="6">6 人</button>
+                    </div>
+                </div>
+                <div class="config__row">
+                    <label class="config__label">时间限制</label>
+                    <div class="config__options" data-config="timeLimit">
+                        <button class="config__opt" data-value="600">10 分钟</button>
+                        <button class="config__opt config__opt--active" data-value="1800">30 分钟</button>
+                        <button class="config__opt" data-value="3600">60 分钟</button>
+                        <button class="config__opt" data-value="0">无限</button>
+                    </div>
+                </div>
+                <div class="config__row">
+                    <label class="config__label">AI 难度</label>
+                    <div class="config__options" data-config="difficulty">
+                        <button class="config__opt" data-value="easy">简单</button>
+                        <button class="config__opt config__opt--active" data-value="normal">普通</button>
+                        <button class="config__opt" data-value="hard">困难</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 右侧筹码堆装饰 -->
+        <div class="menu-chips">
+            <div class="menu-chips__stack menu-chips__stack--1">
+                <div class="menu-chips__chip menu-chips__chip--red"></div>
+                <div class="menu-chips__chip menu-chips__chip--red"></div>
+                <div class="menu-chips__chip menu-chips__chip--blue"></div>
+                <div class="menu-chips__chip menu-chips__chip--green"></div>
+                <div class="menu-chips__chip menu-chips__chip--black"></div>
+            </div>
+            <div class="menu-chips__stack menu-chips__stack--2">
+                <div class="menu-chips__chip menu-chips__chip--green"></div>
+                <div class="menu-chips__chip menu-chips__chip--green"></div>
+                <div class="menu-chips__chip menu-chips__chip--red"></div>
+                <div class="menu-chips__chip menu-chips__chip--white"></div>
+            </div>
+            <div class="menu-chips__stack menu-chips__stack--3">
+                <div class="menu-chips__chip menu-chips__chip--black"></div>
+                <div class="menu-chips__chip menu-chips__chip--black"></div>
+                <div class="menu-chips__chip menu-chips__chip--gold"></div>
+            </div>
+            <div class="menu-chips__card menu-chips__card--1">A♠</div>
+            <div class="menu-chips__card menu-chips__card--2">K♥</div>
+        </div>
+    </div>
+
+    <!-- 角色选择 -->
+    <div id="characterSelect" class="scene">
+        <div class="charselect__inner">
+            <h2 class="charselect__title">选择你的对手</h2>
+            <p class="charselect__hint">将从以下 AI 角色中随机抽取对手（根据玩家人数）</p>
+            <div id="characterGrid" class="charselect__grid"></div>
+            <div class="charselect__actions">
+                <button class="btn btn--ghost" data-action="back-to-menu">返回</button>
+                <button class="btn btn--secondary" data-action="random-ais">随机选择</button>
+                <button class="btn btn--primary" data-action="begin-game">开始游戏</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 游戏场景 -->
+    <div id="gameScene" class="scene">
+        <!-- 顶栏 HUD -->
+        <div class="hud__top">
+            <div class="hud__rankings" id="rankingsPanel">
+                <div class="hud__rank-title">排名</div>
+                <div id="rankingsList"></div>
+            </div>
+            <div class="hud__center">
+                <div class="hud__blind" id="blindInfo">盲注 25/50</div>
+                <div class="hud__timer" id="timerDisplay">30:00</div>
+                <div class="hud__hand" id="handInfo">第 1 手</div>
+            </div>
+            <div class="hud__right">
+                <button class="btn btn--icon" data-action="toggle-audio" title="音量">🔊</button>
+                <button class="btn btn--icon" data-action="toggle-help" title="帮助">?</button>
+                <button class="btn btn--icon" data-action="toggle-menu" title="菜单">☰</button>
+            </div>
+        </div>
+
+        <!-- 牌桌 -->
+        <div class="table__wrap">
+            <div class="poker-table" id="pokerTable">
+                <!-- AI 玩家位 -->
+                <div class="seat seat--ai seat--top1" data-seat="0"></div>
+                <div class="seat seat--ai seat--top2" data-seat="1"></div>
+                <div class="seat seat--ai seat--left" data-seat="2"></div>
+                <div class="seat seat--ai seat--right" data-seat="3"></div>
+                <div class="seat seat--ai seat--bottom1" data-seat="4"></div>
+                <div class="seat seat--ai seat--bottom2" data-seat="5"></div>
+
+                <!-- 中央区域 -->
+                <div class="table__center">
+                    <div class="community-cards" id="communityCards"></div>
+                    <div class="pot-display">
+                        <span class="pot__label">底池</span>
+                        <span class="pot__amount" id="potAmount">0</span>
+                    </div>
+                </div>
+
+                <!-- 玩家位 -->
+                <div class="seat seat--player" id="playerSeat"></div>
+            </div>
+        </div>
+
+        <!-- 操作面板 -->
+        <div class="action__panel" id="actionPanel">
+            <div class="action__info">
+                <span class="action__your-bet">你的下注: <strong id="yourBet">0</strong></span>
+                <span class="action__to-call">需跟注: <strong id="toCall">0</strong></span>
+                <span class="action__your-chips">筹码: <strong id="yourChips">0</strong></span>
+            </div>
+            <div class="action__buttons">
+                <button class="btn btn--fold" data-action="fold">弃牌</button>
+                <button class="btn btn--check" data-action="check">过牌</button>
+                <button class="btn btn--call" data-action="call">跟注</button>
+                <div class="action__raise-group">
+                    <input type="range" class="raise__slider" id="raiseSlider" min="0" max="100" value="0" aria-label="加注金额">
+                    <span class="raise__value" id="raiseValue">0</span>
+                    <div class="raise__presets">
+                        <button class="btn btn--preset" data-raise="1/3">1/3</button>
+                        <button class="btn btn--preset" data-raise="2/3">2/3</button>
+                        <button class="btn btn--preset" data-raise="pot">底池</button>
+                        <button class="btn btn--preset" data-raise="allin">全押</button>
+                    </div>
+                    <button class="btn btn--raise" data-action="raise">加注</button>
+                </div>
+                <button class="btn btn--allin" data-action="allin">全押</button>
+            </div>
+        </div>
+
+        <!-- 消息提示 -->
+        <div class="toast" id="toast"></div>
+        <div class="action-log" id="actionLog"></div>
+
+        <!-- 第一人称翻牌视角动画 -->
+        <div class="peek-view" id="peekView" aria-hidden="true">
+            <div class="peek-view__vignette"></div>
+            <div class="peek-view__cards">
+                <div class="peek-card peek-card--left" data-peek-card="0">
+                    <div class="peek-card__inner">
+                        <div class="peek-card__face peek-card__face--back"></div>
+                        <div class="peek-card__face peek-card__face--front">
+                            <div class="peek-card__corner peek-card__corner--tl">
+                                <span class="peek-card__rank"></span>
+                                <span class="peek-card__suit"></span>
+                            </div>
+                            <div class="peek-card__corner peek-card__corner--br">
+                                <span class="peek-card__rank"></span>
+                                <span class="peek-card__suit"></span>
+                            </div>
+                            <div class="peek-card__center"></div>
+                        </div>
+                    </div>
+                    <div class="peek-finger peek-finger--left"></div>
+                    <div class="peek-finger peek-finger--right"></div>
+                </div>
+                <div class="peek-card peek-card--right" data-peek-card="1">
+                    <div class="peek-card__inner">
+                        <div class="peek-card__face peek-card__face--back"></div>
+                        <div class="peek-card__face peek-card__face--front">
+                            <div class="peek-card__corner peek-card__corner--tl">
+                                <span class="peek-card__rank"></span>
+                                <span class="peek-card__suit"></span>
+                            </div>
+                            <div class="peek-card__corner peek-card__corner--br">
+                                <span class="peek-card__rank"></span>
+                                <span class="peek-card__suit"></span>
+                            </div>
+                            <div class="peek-card__center"></div>
+                        </div>
+                    </div>
+                    <div class="peek-finger peek-finger--left"></div>
+                    <div class="peek-finger peek-finger--right"></div>
+                </div>
+            </div>
+            <div class="peek-view__light-sweep"></div>
+        </div>
+    </div>
+
+    <!-- 结算界面 -->
+    <div id="resultScene" class="scene">
+        <div class="result__inner">
+            <h2 class="result__title" id="resultTitle">锦标赛结束</h2>
+            <div class="result__rankings" id="resultRankings"></div>
+            <div class="result__stats" id="resultStats"></div>
+            <div class="result__actions">
+                <button class="btn btn--primary" data-action="play-again">再来一局</button>
+                <button class="btn btn--ghost" data-action="back-to-menu">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 每局结算面板 -->
+    <div id="settlementPanel" class="overlay">
+        <div class="overlay__inner settlement__inner">
+            <h2 id="settlementTitle">本局结算</h2>
+            <div class="settlement__community">
+                <div class="settlement__section-label">公共牌</div>
+                <div id="settlementCommunity" class="settlement__cards"></div>
+            </div>
+            <div class="settlement__section">
+                <div class="settlement__section-label">底池明细</div>
+                <div id="settlementPots" class="settlement__pots"></div>
+            </div>
+            <div class="settlement__section">
+                <div class="settlement__section-label">玩家手牌</div>
+                <div id="settlementHands" class="settlement__hands"></div>
+            </div>
+            <div class="settlement__section">
+                <div class="settlement__section-label">筹码排行</div>
+                <div id="settlementRankings" class="settlement__rankings"></div>
+            </div>
+            <div class="settlement__footer">
+                <span class="settlement__countdown" id="settlementCountdown">10 秒后自动开始下一局</span>
+                <button class="btn btn--primary" data-action="next-hand">开始下一局</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 音量设置面板 -->
+    <div id="audioPanel" class="overlay">
+        <div class="overlay__inner overlay__inner--sm">
+            <h2>音量设置</h2>
+            <div class="audio__row">
+                <label class="audio__label" for="volMaster">总音量</label>
+                <input type="range" class="audio__slider" id="volMaster" min="0" max="100" value="70">
+                <span class="audio__value" id="volMasterVal">70</span>
+            </div>
+            <div class="audio__row">
+                <label class="audio__label" for="volBGM">背景音乐</label>
+                <input type="range" class="audio__slider" id="volBGM" min="0" max="100" value="40">
+                <span class="audio__value" id="volBGMVal">40</span>
+            </div>
+            <div class="audio__row">
+                <label class="audio__label" for="volSFX">音效</label>
+                <input type="range" class="audio__slider" id="volSFX" min="0" max="100" value="80">
+                <span class="audio__value" id="volSFXVal">80</span>
+            </div>
+            <div class="audio__row">
+                <label class="audio__label" for="volVoice">角色语音</label>
+                <input type="range" class="audio__slider" id="volVoice" min="0" max="100" value="60">
+                <span class="audio__value" id="volVoiceVal">60</span>
+            </div>
+            <button class="btn btn--primary btn--full" data-action="close-audio">关闭</button>
+        </div>
+    </div>
+
+    <!-- 帮助面板 -->
+    <div id="helpPanel" class="overlay">
+        <div class="overlay__inner">
+            <h2>游戏帮助</h2>
+            <div class="help__content">
+                <h3>牌型大小（由大至小）</h3>
+                <ol class="help__list">
+                    <li>皇家同花顺 - A K Q J 10 同花色</li>
+                    <li>同花顺 - 5 张连续同花色</li>
+                    <li>四条 - 4 张相同点数</li>
+                    <li>葫芦 - 三条 + 一对</li>
+                    <li>同花 - 5 张同花色</li>
+                    <li>顺子 - 5 张连续点数</li>
+                    <li>三条 - 3 张相同点数</li>
+                    <li>两对</li>
+                    <li>一对</li>
+                    <li>高牌</li>
+                </ol>
+                <h3>操作说明</h3>
+                <ul class="help__list">
+                    <li><strong>弃牌</strong>：放弃本手牌</li>
+                    <li><strong>过牌</strong>：不下注（仅当无人下注时）</li>
+                    <li><strong>跟注</strong>：跟随当前最高注</li>
+                    <li><strong>加注</strong>：在跟注基础上加码</li>
+                    <li><strong>全押</strong>：投入所有筹码</li>
+                </ul>
+                <h3>下注阶段</h3>
+                <ul class="help__list">
+                    <li><strong>Pre-flop</strong>：发底牌后</li>
+                    <li><strong>Flop</strong>：揭示 3 张公共牌</li>
+                    <li><strong>Turn</strong>：揭示第 4 张公共牌</li>
+                    <li><strong>River</strong>：揭示第 5 张公共牌</li>
+                    <li><strong>摊牌</strong>：比牌定胜负</li>
+                </ul>
+            </div>
+            <button class="btn btn--primary" data-action="close-help">关闭</button>
+        </div>
+    </div>
+
+    <!-- 暂停菜单 -->
+    <div id="pausePanel" class="overlay">
+        <div class="overlay__inner overlay__inner--sm">
+            <h2>游戏暂停</h2>
+            <div class="pause__actions">
+                <button class="btn btn--primary" data-action="resume-game">继续游戏</button>
+                <button class="btn btn--secondary" data-action="restart-game">重新开始</button>
+                <button class="btn btn--fold" data-action="quit-to-menu">返回主菜单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载脚本 -->
+    <script src="js/poker.js"></script>
+    <script src="js/audio.js"></script>
+    <script src="js/save.js"></script>
+    <script src="js/ai.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/ui.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
